@@ -254,3 +254,26 @@ button { font-family: inherit; cursor: pointer; }
 .fighter .name { font-size: 24px; }
 .dmg-float { top: 30%; }
 .dmg-float.small { top: 16%; }
+
+/* ---------- v5: stained-glass cathedral, cinematic cover ---------- */
+.backdrop { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.stage.cloister { background: radial-gradient(ellipse at 50% -8%, #c8fff6 0%, #3ed8c8 28%, #1d8ca8 58%, #0d3550 100%); }
+.stage.nave { background: radial-gradient(ellipse at 50% -8%, #fff3d6 0%, #ffb34b 30%, #c24a3e 62%, #40122e 100%); }
+.stage.spire { background: radial-gradient(ellipse at 50% -8%, #f2e8ff 0%, #b388ff 30%, #6b3fa0 62%, #1d0f3d 100%); }
+.combat-row { inset: 2px 0 250px 0; z-index: 2; }
+.hero-side { width: 340px; }
+.enemy-side { padding-right: 226px; }
+.fighter .name { font-size: 26px; }
+.intent { font-size: 31px; }
+.card { width: 184px; height: 244px; border-width: 4px; border-radius: 14px;
+  background: linear-gradient(#fff6dc, #e8cf96 70%, #d9b878);
+  box-shadow: 0 12px 26px rgba(0,0,0,.65), inset 0 0 0 2px rgba(255,255,255,.5); }
+.card-art { height: 96px; border: 2px solid #6b4a1d; box-shadow: inset 0 0 18px rgba(0,0,0,.45); }
+.card .cname { font-size: 20.5px; }
+.hand-zone { height: 268px; }
+.energy-orb { width: 128px; height: 128px; }
+.dmg-float { font-size: 76px; }
+.hud { background: linear-gradient(#5a3480, #2c1a4d); }
+.hud .title { font-size: 28px; }
+.combat-row { inset: 44px 0 252px 0; }
+.turn-label { top: 8px; }

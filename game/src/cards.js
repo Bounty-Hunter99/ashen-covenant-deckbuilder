@@ -1,4 +1,4 @@
-// Card catalogue for Ashen Covenant: 45 unique cards.
+// Card catalogue for Ashen Covenant: 60 unique cards.
 // fx keys: dmg, hits, block, draw, energy, vuln, weak, poison, strength,
 // dexterity, heal, all (hit every enemy), exhaustSelf, retain, thorns,
 // regen, gold, frail (enemy weak+frail flavour), purge (remove debuffs).
@@ -57,6 +57,22 @@ export const CARDS = [
   C('catalyst', 'Catalyst', 1, 'Skill', 'Rare', 'enemy', { poison: 8, exhaustSelf: 1 }, 'Apply 8 Poison. Exhaust.', 'venom', { fx: { poison: 12, exhaustSelf: 1 } }),
   C('limitbreak', 'Limit Break', 1, 'Skill', 'Rare', 'self', { strength: 4, exhaustSelf: 1 }, 'Gain 4 Strength. Exhaust.', 'fist', { fx: { strength: 6, exhaustSelf: 1 } }),
   C('fiendfire', 'Fiend Fire', 2, 'Attack', 'Rare', 'enemy', { dmg: 7, hits: 3, exhaustSelf: 1 }, 'Deal 7 damage 3 times. Exhaust.', 'fire', { fx: { dmg: 8, hits: 3, exhaustSelf: 1 } }),
+  // --- v5 expansion: covenant cycle ---
+  C('pyre', 'Pyre Offering', 1, 'Attack', 'Common', 'enemy', { dmg: 9, heal: -1 }, 'Deal 9 damage. Lose 1 HP.', 'flame', { fx: { dmg: 12, heal: -1 } }),
+  C('lanternward', 'Lantern Ward', 1, 'Skill', 'Common', 'self', { block: 7, thorns: 1 }, 'Gain 7 Block and 1 Thorns.', 'candle', { fx: { block: 10, thorns: 2 } }),
+  C('gravedig', 'Gravedigger', 1, 'Skill', 'Common', 'self', { draw: 1, gold: 6 }, 'Draw 1 card. Gain 6 gold.', 'hook', { fx: { draw: 2, gold: 6 } }),
+  C('siltbite', 'Silt Bite', 1, 'Attack', 'Common', 'enemy', { dmg: 5, poison: 2 }, 'Deal 5 damage. Apply 2 Poison.', 'serpent', { fx: { dmg: 7, poison: 3 } }),
+  C('choir', 'Choir of Ash', 2, 'Attack', 'Uncommon', 'all', { dmg: 8, all: 1, draw: 1 }, 'Deal 8 to ALL. Draw 1 card.', 'psalm', { fx: { dmg: 10, all: 1, draw: 1 } }),
+  C('glassknife', 'Glass Knife', 1, 'Attack', 'Uncommon', 'enemy', { dmg: 11, exhaustSelf: 1 }, 'Deal 11 damage. Exhaust.', 'sword', { fx: { dmg: 15, exhaustSelf: 1 } }),
+  C('bulwark', 'Bulwark Psalm', 2, 'Skill', 'Uncommon', 'self', { block: 13, regen: 1 }, 'Gain 13 Block and 1 Regen.', 'wall', { fx: { block: 17, regen: 1 } }),
+  C('hexbell', 'Hex Bell', 1, 'Skill', 'Uncommon', 'all', { weak: 1, vuln: 1, all: 1 }, 'Apply 1 Weak and 1 Vulnerable to ALL.', 'bell', { fx: { weak: 2, vuln: 1, all: 1 } }),
+  C('emberheart', 'Ember Heart', 1, 'Power', 'Uncommon', 'self', { strength: 1, thorns: 2 }, 'Gain 1 Strength and 2 Thorns.', 'flame', { fx: { strength: 2, thorns: 2 } }),
+  C('tidecaller', 'Tidecaller', 2, 'Attack', 'Uncommon', 'all', { dmg: 6, weak: 1, all: 1 }, 'Deal 6 and apply 1 Weak to ALL.', 'wave', { fx: { dmg: 8, weak: 1, all: 1 } }),
+  C('saints', "Saint's Verdict", 3, 'Attack', 'Rare', 'enemy', { dmg: 24, vuln: 3 }, 'Deal 24 damage. Apply 3 Vulnerable.', 'eye', { fx: { dmg: 30, vuln: 3 } }),
+  C('phoenix', 'Phoenix Covenant', 2, 'Power', 'Rare', 'self', { regen: 4, strength: 1 }, 'Gain 4 Regen and 1 Strength.', 'crow', { fx: { regen: 5, strength: 2 } }),
+  C('voidbell', 'Void Bell', 2, 'Attack', 'Rare', 'all', { dmg: 14, all: 1, exhaustSelf: 1 }, 'Deal 14 to ALL. Exhaust.', 'burst', { fx: { dmg: 18, all: 1, exhaustSelf: 1 } }),
+  C('gilded', 'Gilded Tithe', 0, 'Skill', 'Rare', 'self', { gold: 25, draw: 1, exhaustSelf: 1 }, 'Gain 25 gold. Draw 1. Exhaust.', 'spark', { fx: { gold: 40, draw: 1, exhaustSelf: 1 } }),
+  C('lastlight', 'Last Light', 1, 'Skill', 'Rare', 'self', { block: 12, energy: 1, exhaustSelf: 1 }, 'Gain 12 Block and 1 Energy. Exhaust.', 'candle', { fx: { block: 16, energy: 1, exhaustSelf: 1 } }),
 ];
 
 export const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));
@@ -108,6 +124,7 @@ export function describeFx(fx, target) {
   if (fx.draw) parts.push(`Draw ${fx.draw} card${fx.draw > 1 ? 's' : ''}.`);
   if (fx.heal > 0) parts.push(`Heal ${fx.heal} HP.`);
   if (fx.heal < 0) parts.push(`Lose ${-fx.heal} HP.`);
+  if (fx.gold) parts.push(`Gain ${fx.gold} gold.`);
   if (fx.purge) parts.push('Remove your debuffs.');
   if (fx.exhaustSelf) parts.push('Exhaust.');
   return parts.join(' ');

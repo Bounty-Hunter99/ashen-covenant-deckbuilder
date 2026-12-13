@@ -7,7 +7,7 @@ import { ACT_POOLS, spawnEnemy, intentOf, intentText } from './enemies.js';
 import { RELICS, RELIC_BY_ID, POTIONS, POTION_BY_ID, relicFx } from './relics.js';
 import { ACTS, NODE_ICONS, generateMap } from './map-gen.js';
 import { startCombat, playCard, endTurn, usePotion } from './combat.js';
-import { enemyArt, heroArt, cardArt } from './art.js';
+import { enemyArt, heroArt, cardArt, backdropHtml } from './art.js';
 import { sfx, setMuted, isMuted } from './audio.js';
 
 const app = document.getElementById('app');
@@ -269,7 +269,7 @@ function combatHtml() {
     return `<div class="fighter ${e.hp <= 0 ? 'dead' : ''} ${selectedCard >= 0 && e.hp > 0 ? 'targetable' : ''}" data-action="enemy" data-uid="${e.uid}">
       ${e.hp > 0 ? `<div class="intent${intentCls}" title="Intent">${intentText(e)}</div>` : '<div class="intent">💀</div>'}
       <div class="name">${e.tier === 'boss' ? '<span class="tier-badge boss">👑 BOSS</span> ' : e.tier === 'elite' ? '<span class="tier-badge elite">★ ELITE</span> ' : ''}${esc(e.name)}</div>
-      ${enemyArt(e.art, e.tier === 'boss' ? 335 : e.tier === 'elite' ? 312 : 248, e.tier)}
+      ${enemyArt(e.art, e.tier === 'boss' ? 338 : e.tier === 'elite' ? 318 : 258, e.tier)}
       ${myFloats}
       <div>${e.block > 0 ? `<span class="block-badge">${e.block}</span>` : ''}<span class="hpbar" style="display:inline-block;vertical-align:middle">
         <div class="fill" style="width:${Math.max(0, e.hp / e.maxHp * 100)}%"></div><span>${Math.max(0, e.hp)}/${e.maxHp}</span></span></div>
@@ -286,7 +286,7 @@ function combatHtml() {
     c.vuln ? `<span class="status">💔 Vuln ${c.vuln}</span>` : '',
     c.weak ? `<span class="status">🌀 Weak ${c.weak}</span>` : '',
   ].join('');
-  return `<div class="stage ${ACTS[run.act].theme}">
+  return `<div class="stage ${ACTS[run.act].theme}">${backdropHtml()}
     <div class="floor"></div>
     <div class="turn-label">— TURN ${c.turn} —${c.combo >= 2 ? ` <span class="combo-badge">🔥 COMBO ×${c.combo}</span>` : ''}</div>
     <div class="combat-log">${c.log.slice(-5).map((l) => `<div>${esc(l)}</div>`).join('') || '<div>Read their intents. Spend your energy well.</div>'}</div>
@@ -294,7 +294,7 @@ function combatHtml() {
     <div class="combat-row">
       <div class="hero-side"><div class="fighter">
         <div class="name"><span class="tier-badge you">YOU</span> Lantern Knight</div>
-        ${heroArt(268)}${heroFloats}
+        ${heroArt(282)}${heroFloats}
         <div>${c.block > 0 ? `<span class="block-badge">${c.block}</span>` : ''}<span class="hpbar" style="display:inline-block;vertical-align:middle">
           <div class="fill hero" style="width:${Math.max(0, run.hp / run.maxHp * 100)}%"></div><span>${run.hp}/${run.maxHp}</span></span></div>
         <div class="status-row">${heroStatus}</div>
@@ -318,7 +318,7 @@ function screenHtml() {
     <p>A roguelike deckbuilder. Climb three acts of a burning cathedral —
     draft cards into a plan, read every enemy's intent, spend your energy,
     collect relics, and kill the boss at the top of each branching map.</p>
-    <p>🃏 45 cards · 👹 18 enemies · 🏺 15 relics · 🗺 3 acts · ⚔ elites &amp; bosses · 🛒 shops · 🔥 rest sites</p>
+    <p>🃏 60 cards · 👹 18 enemies · 🏺 15 relics · 🔥 Covenant Combo · 🗺 3 acts · ⚔ elites &amp; bosses · 🛒 shops · 🔥 rest sites</p>
     <div class="choice-row">
       <button class="btn primary big" data-action="start">⚔ Begin the Climb</button>
       <button class="btn big" data-action="start-ascension">🔥 Ascension 5</button>
@@ -563,6 +563,21 @@ function stageShot(name) {
   stageRun();
   if (name === 'map') { screen = 'map'; render(); return; }
   if (name === 'shop') { makeShop(); screen = 'shop'; render(); return; }
+  if (name === 'boss') {
+    run.act = 2; run.hp = 47; run.maxHp = 82;
+    const boss = [spawnEnemy('architect', 2, rng)];
+    boss[0].hp = 168; boss[0].maxHp = 240; boss[0].vuln = 1; boss[0].poison = 9;
+    combat = startCombat(run, boss, rng);
+    combat.kind = 'boss'; combat.turn = 6;
+    combat.hand = [cardInstance('bludgeon', true), cardInstance('demonform'),
+      cardInstance('impervious'), cardInstance('fiendfire'), cardInstance('adrenaline', true)];
+    combat.drawPile = run.deck.slice(0, 6); combat.discardPile = run.deck.slice(6, 14);
+    combat.energy = 4; combat.maxEnergy = 4; combat.block = 18;
+    combat.strength = 4; combat.combo = 3; combat.bestCombo = 4;
+    combat.log = ['The Architect winds the final hour!', 'Combo ×3 — +1 Energy!', 'Kill the boss. End the climb.'];
+    floats = [{ target: boss[0].uid, text: '-38', cls: '', still: true }];
+    screen = 'combat'; render(); return;
+  }
   // cover: mid-fight against the Act II elite + a minion, rich hand
   const enemies = [spawnEnemy('matriarch', 1, rng), spawnEnemy('imp', 1, rng)];
   enemies[0].hp = 74; enemies[0].maxHp = 132; enemies[0].vuln = 2; enemies[0].poison = 6; enemies[0].strength = 2;

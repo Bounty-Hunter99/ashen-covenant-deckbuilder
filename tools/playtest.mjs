@@ -80,9 +80,9 @@ await goto(`${BASE}/?shot=title`);
 await sleep(800);
 const shots = [
   ['1-cover.jpg', 'cover'],
-  ['2-map.jpg', 'map'],
-  ['3-shop.jpg', 'shop'],
-  ['4-title.jpg', 'title'],
+  ['2-boss.jpg', 'boss'],
+  ['3-map.jpg', 'map'],
+  ['4-shop.jpg', 'shop'],
 ];
 for (const [name, scene] of shots) {
   await goto(`${BASE}/?shot=${scene}`);

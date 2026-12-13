@@ -10,7 +10,7 @@ import { startCombat, playCard, endTurn } from '../game/src/combat.js';
 let pass = 0, fail = 0;
 const check = (name, cond) => { if (cond) pass++; else { fail++; console.log('FAIL', name); } };
 
-check('45 cards', CARDS.length === 45);
+check('60 cards', CARDS.length === 60);
 check('unique card ids', new Set(CARDS.map((c) => c.id)).size === CARDS.length);
 check('18 enemies', ENEMIES.length === 18);
 check('3 bosses', ENEMIES.filter((e) => e.tier === 'boss').length === 3);

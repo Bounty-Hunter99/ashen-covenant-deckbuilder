@@ -86,6 +86,7 @@ export function playCard(run, c, handIdx, targetUid, rng) {
   if (fx.thorns) c.thorns += fx.thorns;
   if (fx.regen) c.regen += fx.regen;
   if (fx.energy) c.energy += fx.energy;
+  if (fx.gold) run.gold += fx.gold;
   if (fx.heal) run.hp = Math.max(0, Math.min(run.maxHp, run.hp + fx.heal));
   if (fx.purge) { c.vuln = 0; c.weak = 0; }
   if (fx.draw) drawCards(c, rng, fx.draw);
@@ -161,6 +162,7 @@ export function usePotion(run, c, potion, targetUid) {
   if (fx.heal) run.hp = Math.min(run.maxHp, run.hp + fx.heal);
   if (fx.block) c.block += fx.block;
   if (fx.energy) c.energy += fx.energy;
+  if (fx.gold) run.gold += fx.gold;
   if (fx.strength) c.strength += fx.strength;
   const t = c.enemies.find((e) => e.uid === targetUid && e.hp > 0) || alive(c)[0];
   if (t && fx.dmg) damageEnemy(run, c, t, fx.dmg, events);
