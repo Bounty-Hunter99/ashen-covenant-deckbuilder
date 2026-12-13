@@ -196,3 +196,57 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes foil { 0%{background-position:120% 0} 100%{background-position:-120% 0} }
 .asc-badge { background:#7a1d1d; border:2px solid #ffb34b; color:#ffe9d2; border-radius:14px; padding:2px 12px; font-weight:bold; font-size:16px; }
 .fighter svg { filter: drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
+
+/* ---------- v3 duel arena reskin (original, TCG-inspired) ---------- */
+.card { height: 244px; background: linear-gradient(#e8c98a,#c9a35c 55%,#a97f3d); border: 4px solid #5a3a14; border-radius: 10px; }
+.card .cname { padding: 6px 34px 1px 36px; font-size: 17.5px; letter-spacing: .3px; }
+.card .attr { position:absolute; top:5px; right:6px; width:27px; height:27px; border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #e8a41c 75%); border:2px solid #5a3a14;
+  font-size:15px; text-align:center; line-height:24px; z-index:2; }
+.card .stars { text-align:right; padding:0 8px; color:#c2410c; font-size:15px; letter-spacing:2px; line-height:1.1;
+  text-shadow:0 1px 0 #ffe9a8; }
+.card-art { height:74px; border:3px solid #5a3a14; border-radius:4px; margin:1px 8px 0;
+  box-shadow: inset 0 0 18px rgba(0,0,0,.55); }
+.card .ctype { color:#4a2c05; }
+.card .ctext { background:rgba(255,248,230,.75); margin:2px 7px 0; border:1px solid #8a6a2f; border-radius:4px;
+  font-size:14.5px; padding:3px 6px; flex:1; }
+.card .atkdef { text-align:right; font-weight:bold; font-size:16px; color:#2b1d10; padding:3px 9px 6px;
+  letter-spacing:.5px; }
+.deck-grid .card { height:176px; } .deck-grid .card .stars{font-size:11px} .deck-grid .card .atkdef{font-size:11.5px}
+.hand-zone { height: 266px; }
+.combat-row { inset: 44px 0 252px 0; }
+.stage.arena::after { content:''; position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse 62% 46% at 50% 58%, rgba(94,224,210,.20), transparent 70%); }
+.arena-floor { position:absolute; left:-10%; right:-10%; bottom:150px; height:210px; pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg, rgba(94,224,210,.35) 0 2px, transparent 2px 92px),
+    repeating-linear-gradient(0deg, rgba(94,224,210,.30) 0 2px, transparent 2px 44px),
+    radial-gradient(ellipse at 50% 100%, rgba(20,60,80,.65), transparent 75%);
+  transform: perspective(520px) rotateX(58deg); transform-origin: bottom;
+  border-top:3px solid rgba(94,224,210,.65); }
+.lp-panel { position:absolute; top:52px; z-index:6; background:linear-gradient(#1d2c4d,#0d1830);
+  border:2.5px solid #ffd27a; border-radius:12px; padding:6px 18px; text-align:center;
+  box-shadow:0 0 18px rgba(255,210,122,.45); }
+.lp-panel span { display:block; font-size:12.5px; letter-spacing:2.5px; color:#9fd8ff; font-weight:bold; }
+.lp-panel b { font-size:34px; color:#fff; text-shadow:0 2px 0 #7a1d1d; line-height:1.05; }
+.lp-hero { left:18px; } .lp-foe { right:228px; border-color:#ff8a8a; box-shadow:0 0 18px rgba(255,110,110,.45); }
+.lp-foe span { color:#ffb3b3; }
+.hologram { position:absolute; left:40.5%; top:72px; scale:.8; transform:translateX(-50%); z-index:5; text-align:center;
+  animation: holoFloat 2.6s ease-in-out infinite; pointer-events:none; }
+@keyframes holoFloat { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,-12px)} }
+.holo-card { width:196px; margin:0 auto; padding:8px 8px 6px; border-radius:10px;
+  background:linear-gradient(rgba(160,240,255,.30),rgba(40,120,200,.28));
+  border:2.5px solid rgba(160,240,255,.95); box-shadow:0 0 34px rgba(94,224,255,.85), inset 0 0 24px rgba(94,224,255,.45);
+  color:#eafcff; backdrop-filter: blur(1px); }
+.holo-name { font-size:19px; font-weight:bold; letter-spacing:.4px; text-shadow:0 0 10px #5ee0ff; }
+.holo-card .stars { color:#ffb34b; font-size:17px; letter-spacing:3px; }
+.holo-card .card-art { height:92px; border-color:rgba(160,240,255,.9); margin-top:3px; }
+.holo-card .card-art span { font-size:66px; }
+.holo-card .atkdef { font-size:19px; font-weight:bold; padding-top:5px; text-shadow:0 0 10px #5ee0ff; }
+.summon-ring { width:250px; height:44px; margin:10px auto 0; border-radius:50%;
+  border:4px solid rgba(94,224,255,.9); box-shadow:0 0 26px rgba(94,224,255,.9), inset 0 0 18px rgba(94,224,255,.6); }
+.summon-label { margin-top:6px; font-size:15.5px; font-weight:bold; letter-spacing:2px; color:#aef3ff;
+  text-shadow:0 0 12px #1899c2, 0 2px 4px #000; }
+.turn-label { font-size:23px; font-weight:bold; }
+.combat-log { top:142px; width:200px; font-size:13px; }
+.enemy-side { padding-left:210px; }

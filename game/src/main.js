@@ -192,16 +192,50 @@ const EVENTS = [
 function makeEvent() { return { ...rng.pick(EVENTS), result: null }; }
 
 // ---------------- rendering ----------------
+// Duel-arena reskin: every card reads like a trading card — level stars,
+// attribute orb, framed art box, ATK/DEF footer derived from its real fx.
+function atkDef(def) {
+  const fx = def.fx || {};
+  const atk = ((fx.dmg || 0) * (fx.hits || 1) + (fx.poison || 0)) * 100;
+  const defv = ((fx.block || 0) + (fx.thorns || 0) * 2) * 100;
+  return [atk, defv];
+}
+function levelOf(def) {
+  const bonus = def.rarity === 'Rare' ? 4 : def.rarity === 'Uncommon' ? 2 : 1;
+  return Math.min(8, def.cost + bonus + 1);
+}
+const ATTR = { Attack: '🔥', Skill: '💧', Power: '🌌' };
 function cardHtml(inst, idx, extra = '') {
   const def = cardDef(inst);
   const playable = screen !== 'combat' || def.cost <= combat.energy;
   const sel = idx === selectedCard ? ' selected' : '';
+  const [atk, defv] = atkDef(def);
   return `<div class="card rarity-${def.rarity}${playable ? '' : ' unplayable'}${sel}" data-action="card" data-idx="${idx}" ${extra} title="${esc(def.rarity)} ${def.type}">
     <div class="cost">${def.cost}</div>
     <div class="cname">${esc(def.name)}</div>
+    <div class="attr" title="Attribute">${ATTR[def.type] || '✦'}</div>
+    <div class="stars">${'★'.repeat(levelOf(def))}</div>
     ${cardArt(def.art, def.type)}
-    <div class="ctype">${def.type} · ${def.rarity}</div>
+    <div class="ctype">[${def.type} · ${def.rarity}]</div>
     <div class="ctext">${esc(def.text)}</div>
+    <div class="atkdef">ATK/${atk} &nbsp; DEF/${defv}</div>
+  </div>`;
+}
+function hologramHtml() {
+  // The biggest attack in hand hovers over the arena as a summoned hologram.
+  const cands = combat.hand.map((inst) => cardDef(inst)).filter((d) => d.type === 'Attack');
+  if (!cands.length) return '';
+  const def = cands.reduce((a, b) => (atkDef(b)[0] > atkDef(a)[0] ? b : a));
+  const [atk, defv] = atkDef(def);
+  return `<div class="hologram">
+    <div class="holo-card">
+      <div class="holo-name">${esc(def.name)}</div>
+      <div class="stars">${'★'.repeat(levelOf(def))}</div>
+      ${cardArt(def.art, def.type)}
+      <div class="atkdef">ATK/${atk} &nbsp; DEF/${defv}</div>
+    </div>
+    <div class="summon-ring"></div>
+    <div class="summon-label">⚡ SUMMONED — DIRECT ATTACK READY</div>
   </div>`;
 }
 function statusHtml(e) {
@@ -286,9 +320,13 @@ function combatHtml() {
     c.vuln ? `<span class="status">💔 Vuln ${c.vuln}</span>` : '',
     c.weak ? `<span class="status">🌀 Weak ${c.weak}</span>` : '',
   ].join('');
-  return `<div class="stage ${ACTS[run.act].theme}">
-    <div class="floor"></div>
-    <div class="turn-label">— TURN ${c.turn} —</div>
+  const foeLp = c.enemies.reduce((s, e) => s + Math.max(0, e.hp), 0) * 100;
+  return `<div class="stage arena ${ACTS[run.act].theme}">
+    <div class="arena-floor"></div>
+    <div class="lp-panel lp-hero"><span>LANTERN KNIGHT</span><b>LP ${run.hp * 100}</b></div>
+    <div class="lp-panel lp-foe"><span>RIVAL DUELIST</span><b>LP ${foeLp}</b></div>
+    ${hologramHtml()}
+    <div class="turn-label">⚔ DUEL — TURN ${c.turn} ⚔</div>
     <div class="combat-log">${c.log.slice(-5).map((l) => `<div>${esc(l)}</div>`).join('') || '<div>Read their intents. Spend your energy well.</div>'}</div>
     <div class="minimap"><h4>${esc(ACTS[run.act].name.split('—')[1].trim().toUpperCase())} MAP</h4>${mapSvg(run.map)}</div>
     <div class="combat-row">
@@ -315,8 +353,9 @@ function screenHtml() {
   if (screen === 'title') return `<div class="stage nave"><div class="screen">
     <div>${heroArt(190)}</div>
     <h1>ASHEN COVENANT</h1>
+    <p style="font-size:24px;letter-spacing:4px;color:#aef3ff">⚔ DUEL ARENA ⚔</p>
     <p>A roguelike deckbuilder. Climb three acts of a burning cathedral —
-    draft cards into a plan, read every enemy's intent, spend your energy,
+    summon hologram monsters with ATK/DEF and level stars, read every rival's intent, guard your Life Points,
     collect relics, and kill the boss at the top of each branching map.</p>
     <p>🃏 45 cards · 👹 18 enemies · 🏺 15 relics · 🗺 3 acts · ⚔ elites &amp; bosses · 🛒 shops · 🔥 rest sites</p>
     <div class="choice-row">
@@ -579,7 +618,7 @@ function stageShot(name) {
   combat.discardPile = run.deck.slice(7, 13);
   combat.energy = 3; combat.maxEnergy = 4;
   combat.block = 12; combat.strength = 2; combat.dexterity = 1; combat.thorns = 3;
-  combat.log = ['Played Inflame (+2 Strength)', 'Silt Matriarch intends ⚔ 22', 'Your move — read the intents'];
+  combat.log = ['⚡ Summon ready!', 'Direct attack!'];
   floats = [
     { target: enemies[0].uid, text: '-24', cls: '', still: true },
     { target: 'hero', text: 'Blocked', cls: 'hurt', still: true },
