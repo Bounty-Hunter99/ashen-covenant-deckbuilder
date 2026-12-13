@@ -1,12 +1,12 @@
 // Original SVG art: enemy portraits and card illustrations, drawn as
 // layered silhouettes with glowing accents. No external assets.
 const PALETTES = {
-  acolyte: ['#3a2b4f', '#e8b34b'], hound: ['#4f2418', '#ff7a3c'], sentry: ['#5a4632', '#ffd27a'],
-  widow: ['#241a33', '#b388ff'], leech: ['#173a2e', '#5ee0a0'], cultist: ['#402030', '#ff5e7a'],
-  gargoyle: ['#333a45', '#9fd8ff'], revenant: ['#16303a', '#5ee0d2'], imp: ['#3d2c14', '#ffc93c'],
+  acolyte: ['#6b4a9e', '#e8b34b'], hound: ['#a34a24', '#ff7a3c'], sentry: ['#5a4632', '#ffd27a'],
+  widow: ['#4a2b7a', '#b388ff'], leech: ['#1d7a5a', '#5ee0a0'], cultist: ['#8c2b4a', '#ff5e7a'],
+  gargoyle: ['#5a6b82', '#9fd8ff'], revenant: ['#1d6b7a', '#5ee0d2'], imp: ['#8c5a14', '#ffc93c'],
   knight: ['#2c313a', '#cfd8e3'], oracle: ['#2e2440', '#e8b34b'], colossus: ['#452214', '#ff8c42'],
-  inquisitor: ['#3a1420', '#ff5e5e'], matriarch: ['#14352b', '#7dffb0'], warden: ['#26303f', '#ffd27a'],
-  bishop: ['#33182e', '#ffb34b'], leviathan: ['#0f2e3d', '#4be0c3'], architect: ['#2a2438', '#ffd27a'],
+  inquisitor: ['#3a1420', '#ff5e5e'], matriarch: ['#1d8c5a', '#7dffb0'], warden: ['#26303f', '#ffd27a'],
+  bishop: ['#33182e', '#ffb34b'], leviathan: ['#147a8c', '#4be0c3'], architect: ['#2a2438', '#ffd27a'],
 };
 const SHAPES = {
   hound: '<path d="M20 78 L34 44 L52 30 L78 34 L96 52 L104 78 L88 78 L82 62 L44 62 L36 78Z"/><circle cx="72" cy="42" r="4" fill="#fff"/><path d="M52 30 L44 14 L62 24Z"/>',
@@ -21,12 +21,12 @@ const SHAPES = {
 function humanoid(accent) {
   return `<path d="M62 10 L84 34 L92 98 L32 98 L40 34Z"/><circle cx="62" cy="32" r="13"/><circle cx="56" cy="31" r="3" fill="#fff"/><circle cx="68" cy="31" r="3" fill="#fff"/><path d="M62 50 L62 86" stroke="${accent}" stroke-width="5"/><path d="M40 58 L16 78 M84 58 L108 40" stroke-width="9"/>`;
 }
-export function enemyArt(art, size = 150) {
+export function enemyArt(art, size = 230) {
   const [body, accent] = PALETTES[art] || ['#333', '#e8b34b'];
   const shape = SHAPES[art] || humanoid(accent);
   return `<svg viewBox="0 0 124 104" width="${size}" height="${Math.round(size * 0.84)}" aria-hidden="true">
     <ellipse cx="62" cy="98" rx="42" ry="6" fill="rgba(0,0,0,.45)"/>
-    <g fill="${body}" stroke="${accent}" stroke-width="2.5" stroke-linejoin="round">${shape}</g>
+    <g fill="${body}" stroke="${accent}" stroke-width="4" stroke-linejoin="round">${shape}</g>
     <circle cx="62" cy="52" r="46" fill="none" stroke="${accent}" stroke-opacity=".25" stroke-width="8"/>
   </svg>`;
 }
@@ -38,14 +38,14 @@ const CARD_ICONS = {
   crow: '🐦‍⬛', burst: '💥',
 };
 export function cardArt(art, type) {
-  const hues = { Attack: '#7a2b1d', Skill: '#1d4a5a', Power: '#4a2b6b' };
-  return `<div class="card-art" style="background:radial-gradient(circle at 50% 35%, ${hues[type] || '#333'}, #14101c 78%)">
+  const hues = { Attack: '#c24a2e', Skill: '#1d8ca8', Power: '#8c4ac2' };
+  return `<div class="card-art" style="background:radial-gradient(circle at 50% 35%, ${hues[type] || '#333'}, #2c1a3d 82%)">
     <span>${CARD_ICONS[art] || '✦'}</span></div>`;
 }
-export function heroArt(size = 150) {
+export function heroArt(size = 220) {
   return `<svg viewBox="0 0 124 104" width="${size}" height="${Math.round(size * 0.84)}" aria-hidden="true">
     <ellipse cx="62" cy="98" rx="40" ry="6" fill="rgba(0,0,0,.45)"/>
-    <g fill="#2b3a55" stroke="#ffd27a" stroke-width="2.5" stroke-linejoin="round">
+    <g fill="#2b3a55" stroke="#ffd27a" stroke-width="4" stroke-linejoin="round">
       <path d="M62 8 L86 36 L94 98 L30 98 L38 36Z"/><circle cx="62" cy="30" r="13"/>
       <path d="M38 54 L12 30 M86 54 L104 78" stroke-width="9"/>
     </g>

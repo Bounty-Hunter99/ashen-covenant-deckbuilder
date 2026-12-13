@@ -26,13 +26,14 @@ let stats = { slain: 0, floors: 0, cardsPlayed: 0, goldEarned: 0 };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function newRun(seedText) {
+function newRun(seedText, mode) {
   rng = makeRng(hashSeed(seedText || ('run-' + Date.now())));
   run = {
-    hp: 75, maxHp: 75, gold: 99,
+    hp: mode === 'ascension' ? 60 : 75, maxHp: mode === 'ascension' ? 60 : 75, gold: mode === 'daily' ? 150 : 99,
     deck: STARTER_DECK.map((id) => cardInstance(id)),
     relics: ['lantern'], potions: ['heal'], potionSlots: 3,
     act: 0, map: null, currentNode: null, seedText: seedText || 'ashen',
+    mode: mode || 'climb', ascension: mode === 'ascension' ? 5 : 0,
   };
   stats = { slain: 0, floors: 0, cardsPlayed: 0, goldEarned: 0 };
   run.map = generateMap(rng, 0);
@@ -83,6 +84,7 @@ function startFight(kind) {
     const count = rng.chance(0.45) ? 2 : rng.chance(0.2) ? 3 : 1;
     enemies = Array.from({ length: count }, () => spawnEnemy(rng.pick(pool.normal), run.act, rng));
   }
+  if (run.ascension) for (const e of enemies) { e.maxHp = Math.round(e.maxHp * 1.25); e.hp = e.maxHp; }
   combat = startCombat(run, enemies, rng);
   combat.kind = kind;
   selectedCard = -1; floats = [];
@@ -249,6 +251,7 @@ function hudHtml() {
     <span class="stat gold">🪙 <b>${run.gold}</b></span>
     <span class="stat">🃏 Deck <b>${run.deck.length}</b></span>
     <span class="stat">${esc(ACTS[run.act].name.split('—')[0].trim())}</span>
+    ${run.ascension ? `<span class="asc-badge">🔥 ASCENSION ${run.ascension}</span>` : run.mode === 'daily' ? '<span class="asc-badge">📅 DAILY RUN</span>' : ''}
     <span class="relic-bar">${relics}</span>
     <span class="spacer"></span>
     <span>${potions}</span>
@@ -266,7 +269,7 @@ function combatHtml() {
     return `<div class="fighter ${e.hp <= 0 ? 'dead' : ''} ${selectedCard >= 0 && e.hp > 0 ? 'targetable' : ''}" data-action="enemy" data-uid="${e.uid}">
       ${e.hp > 0 ? `<div class="intent${intentCls}" title="Intent">${intentText(e)}</div>` : '<div class="intent">💀</div>'}
       <div class="name">${esc(e.name)}</div>
-      ${enemyArt(e.art, e.tier === 'boss' ? 215 : e.tier === 'elite' ? 195 : 165)}
+      ${enemyArt(e.art, e.tier === 'boss' ? 300 : e.tier === 'elite' ? 275 : 230)}
       ${myFloats}
       <div>${e.block > 0 ? `<span class="block-badge">${e.block}</span>` : ''}<span class="hpbar" style="display:inline-block;vertical-align:middle">
         <div class="fill" style="width:${Math.max(0, e.hp / e.maxHp * 100)}%"></div><span>${Math.max(0, e.hp)}/${e.maxHp}</span></span></div>
@@ -291,7 +294,7 @@ function combatHtml() {
     <div class="combat-row">
       <div class="hero-side"><div class="fighter">
         <div class="name">Lantern Knight</div>
-        ${heroArt(175)}${heroFloats}
+        ${heroArt(240)}${heroFloats}
         <div>${c.block > 0 ? `<span class="block-badge">${c.block}</span>` : ''}<span class="hpbar" style="display:inline-block;vertical-align:middle">
           <div class="fill hero" style="width:${Math.max(0, run.hp / run.maxHp * 100)}%"></div><span>${run.hp}/${run.maxHp}</span></span></div>
         <div class="status-row">${heroStatus}</div>
@@ -316,7 +319,12 @@ function screenHtml() {
     draft cards into a plan, read every enemy's intent, spend your energy,
     collect relics, and kill the boss at the top of each branching map.</p>
     <p>🃏 45 cards · 👹 18 enemies · 🏺 15 relics · 🗺 3 acts · ⚔ elites &amp; bosses · 🛒 shops · 🔥 rest sites</p>
-    <button class="btn primary big" data-action="start">Begin the Climb</button>
+    <div class="choice-row">
+      <button class="btn primary big" data-action="start">⚔ Begin the Climb</button>
+      <button class="btn big" data-action="start-ascension">🔥 Ascension 5</button>
+      <button class="btn big" data-action="start-daily">📅 Daily Run</button>
+    </div>
+    <p>Ascension: tougher enemies, less HP, bigger glory · Daily: same seed for everyone today · Rare cards are foil</p>
     <p style="font-size:15px">Mouse: click a card, then click its target · Keys 1–9 play cards · Enter ends turn · D views deck</p>
   </div></div>`;
   if (screen === 'map') return `<div class="stage ${theme}"><div class="screen">
@@ -441,6 +449,8 @@ app.addEventListener('click', (ev) => {
   if (!el) return;
   const action = el.dataset.action;
   if (action === 'start') { newRun(params.get('seed') || undefined); sfx.card(); render(); }
+  if (action === 'start-ascension') { newRun(undefined, 'ascension'); sfx.card(); render(); }
+  if (action === 'start-daily') { newRun('daily-' + new Date().toISOString().slice(0, 10), 'daily'); sfx.card(); render(); }
   else if (action === 'mute') { setMuted(!isMuted()); render(); }
   else if (action === 'deck') { overlay = 'deck'; render(); }
   else if (action === 'close-overlay') { overlay = null; render(); }
@@ -545,6 +555,7 @@ function stageRun() {
   run.currentNode = cur;
   run.map.byId[cur].visited = true;
   run.map.byId[cur].type = 'elite';
+  run.ascension = 5; run.mode = 'ascension';
   stats = { slain: 14, floors: 6, cardsPlayed: 61, goldEarned: 312 };
 }
 function stageShot(name) {
