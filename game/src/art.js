@@ -40,10 +40,10 @@ function robe(id, body, accent, tier) {
   <path d="M196 8 L186 30 L202 26Z" fill="${accent}"/>
   <circle cx="100" cy="44" r="24" fill="url(#${id}b)" stroke="${accent}" stroke-width="3"/>
   <path d="M76 40 Q100 8 124 40 L116 24 Q100 14 84 24Z" fill="${accent}"/>
-  <circle cx="91" cy="44" r="4.5" fill="#fff"/><circle cx="109" cy="44" r="4.5" fill="#fff"/>
+  <circle cx="91" cy="44" r="6" fill="#fff"/><circle cx="109" cy="44" r="6" fill="#fff"/><circle cx="91" cy="45" r="3" fill="#140a24"/><circle cx="109" cy="45" r="3" fill="#140a24"/><circle cx="82" cy="56" r="5" fill="#ff9aa8" opacity=".55"/><circle cx="118" cy="56" r="5" fill="#ff9aa8" opacity=".55"/>
   <path d="M88 60 Q100 68 112 60" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
   <circle cx="100" cy="104" r="11" fill="${accent}"/><circle cx="100" cy="104" r="5.5" fill="#fff"/>
-  <path d="M84 130 L116 130 M88 148 L112 148" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <path d="M80 128 L120 128" stroke="#2a1650" stroke-width="9"/><rect x="92" y="121" width="16" height="14" rx="3" fill="#ffd23c" stroke="#8a5a14" stroke-width="2"/><path d="M88 148 L112 148" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M70 186 L92 186 L92 196 L64 196Z M108 186 L130 186 L136 196 L108 196Z" fill="#1a0f30"/>
   ${tier !== 'normal' ? `<path d="M72 22 L84 2 L96 18 L104 -2 L112 18 L124 2 L130 24 L70 24Z" fill="#ffd23c" stroke="#8a5a14" stroke-width="2.5" transform="translate(0,6)"/>` : ''}`;
 }
 function winged(id, body, accent, tier) {
@@ -56,7 +56,7 @@ function winged(id, body, accent, tier) {
   <path d="M172 128 L188 118 M172 128 L190 134 M30 138 L14 130 M30 138 L12 146" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
   <circle cx="100" cy="46" r="27" fill="url(#${id}b)" stroke="${accent}" stroke-width="3"/>
   <path d="M78 30 L58 2 L90 20Z M122 30 L142 2 L110 20Z" fill="${accent}"/>
-  <circle cx="89" cy="44" r="5.5" fill="#fff"/><circle cx="111" cy="44" r="5.5" fill="#fff"/>
+  <circle cx="89" cy="44" r="7" fill="#fff"/><circle cx="111" cy="44" r="7" fill="#fff"/><circle cx="89" cy="45" r="3.4" fill="#140a24"/><circle cx="111" cy="45" r="3.4" fill="#140a24"/><circle cx="79" cy="57" r="5" fill="#ff9aa8" opacity=".5"/><circle cx="121" cy="57" r="5" fill="#ff9aa8" opacity=".5"/>
   <path d="M82 62 Q100 78 118 62 L110 72 L100 64 L90 72Z" fill="#fff"/>
   <circle cx="100" cy="112" r="10" fill="${accent}"/><circle cx="100" cy="112" r="5" fill="#fff"/>
   ${tier !== 'normal' ? `<path d="M74 24 L86 4 L97 20 L104 0 L112 20 L124 4 L128 26 L72 26Z" fill="#ffd23c" stroke="#8a5a14" stroke-width="2.5"/>` : ''}`;
@@ -73,7 +73,7 @@ function brute(id, body, accent, tier) {
   <circle cx="100" cy="112" r="14" fill="${accent}"/><circle cx="100" cy="112" r="7" fill="#fff"/>
   <circle cx="100" cy="44" r="25" fill="url(#${id}b)" stroke="${accent}" stroke-width="3"/>
   <path d="M76 36 L124 36 L118 18 L82 18Z" fill="${accent}"/>
-  <circle cx="90" cy="46" r="4.5" fill="#fff"/><circle cx="110" cy="46" r="4.5" fill="#fff"/>
+  <circle cx="90" cy="46" r="6" fill="#fff"/><circle cx="110" cy="46" r="6" fill="#fff"/><circle cx="90" cy="47" r="3" fill="#140a24"/><circle cx="110" cy="47" r="3" fill="#140a24"/>
   <path d="M86 62 L114 62" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
   ${tier !== 'normal' ? `<path d="M72 18 L84 -2 L96 14 L104 -4 L112 14 L124 -2 L128 20 L72 20Z" fill="#ffd23c" stroke="#8a5a14" stroke-width="2.5" transform="translate(0,4)"/>` : ''}`;
 }
@@ -131,12 +131,12 @@ export function heroArt(size = 280) {
     <path d="M138 80 L176 128 L162 140 L130 104Z" fill="url(#${id}c)" stroke="#ffd27a" stroke-width="2.5"/>
     <path d="M168 134 L192 188" stroke="#e8f2ff" stroke-width="8" stroke-linecap="round"/>
     <path d="M192 188 L178 164 L198 168Z" fill="#ffd27a"/>
-    <circle cx="100" cy="46" r="25" fill="url(#${id}b)" stroke="#ffd27a" stroke-width="3"/>
+    <circle cx="100" cy="46" r="25" fill="#ffd9b8" stroke="#ffd27a" stroke-width="3"/>
     <path d="M75 42 Q100 10 125 42 L117 26 Q100 16 83 26Z" fill="#ffd27a"/>
-    <circle cx="91" cy="46" r="4.5" fill="#fff"/><circle cx="109" cy="46" r="4.5" fill="#fff"/>
+    <circle cx="91" cy="46" r="6" fill="#fff"/><circle cx="109" cy="46" r="6" fill="#fff"/><circle cx="91" cy="47" r="3" fill="#140a24"/><circle cx="109" cy="47" r="3" fill="#140a24"/><circle cx="82" cy="58" r="5" fill="#ff9aa8" opacity=".7"/><circle cx="118" cy="58" r="5" fill="#ff9aa8" opacity=".7"/><path d="M78 72 Q100 86 122 72 L126 88 Q100 100 74 88Z" fill="#c22e3e"/>
     <path d="M89 62 Q100 69 111 62" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
     <circle cx="100" cy="108" r="11" fill="#ffd27a"/><circle cx="100" cy="108" r="5.5" fill="#fff"/>
-    <path d="M84 134 L116 134 M88 152 L112 152" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M80 132 L120 132" stroke="#2a1650" stroke-width="9"/><rect x="92" y="125" width="16" height="14" rx="3" fill="#ffd23c" stroke="#8a5a14" stroke-width="2"/><path d="M88 154 L112 154" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/><path d="M70 186 L92 186 L92 196 L64 196Z M108 186 L130 186 L136 196 L108 196Z" fill="#1a0f30"/>
     <circle cx="40" cy="44" r="3.5" fill="#fff"/><circle cx="164" cy="52" r="3" fill="#fff"/><circle cx="152" cy="22" r="2.5" fill="#ffd23c"/>
   </svg>`;
 }
@@ -173,16 +173,26 @@ export function cardArt(art, type) {
     <svg viewBox="0 0 100 96" width="92" height="88" aria-hidden="true">${motif}</svg></div>`;
 }
 export function backdropHtml() {
-  const win = (x, c1, c2) => `<g transform="translate(${x},0)">
-    <path d="M0 340 L0 90 Q55 0 110 90 L110 340Z" fill="${c1}" opacity=".5"/>
-    <path d="M14 340 L14 104 Q55 34 96 104 L96 340Z" fill="${c2}" opacity=".55"/>
-    <path d="M55 40 L55 340 M14 160 L96 160 M14 240 L96 240" stroke="rgba(10,6,24,.65)" stroke-width="7"/>
-    <circle cx="55" cy="118" r="24" fill="#fff3d6" opacity=".5"/></g>`;
+  // v6: dark atmospheric cathedral — deep indigo night, ember moon,
+  // arched stained-glass silhouettes, candle glow, drifting ash.
+  const arch = (x, glow) => `<g transform="translate(${x},0)">
+    <path d="M0 560 L0 150 Q60 30 120 150 L120 560Z" fill="#120a26"/>
+    <path d="M14 560 L14 168 Q60 74 106 168 L106 560Z" fill="${glow}" opacity=".34"/>
+    <path d="M60 92 L60 560 M14 250 L106 250 M14 380 L106 380" stroke="#0a0618" stroke-width="8"/>
+    <circle cx="60" cy="196" r="26" fill="#ffe9c8" opacity=".28"/></g>`;
+  const candles = Array.from({ length: 26 }, (_, i) => {
+    const x = 30 + (i * 197) % 1220, y = 470 + (i * 53) % 90;
+    return `<circle cx="${x}" cy="${y}" r="${7 + (i % 3) * 4}" fill="#ffb34b" opacity=".16"/><circle cx="${x}" cy="${y}" r="2.6" fill="#ffd9a0" opacity=".9"/>`;
+  }).join('');
+  const ash = Array.from({ length: 70 }, (_, i) =>
+    `<circle cx="${(i * 173) % 1280}" cy="${(i * 97) % 560}" r="${1.4 + (i % 3)}" fill="${i % 4 ? '#cfd8ff' : '#ffb34b'}" opacity="${.25 + (i % 4) * .16}"/>`).join('');
   return `<svg class="backdrop" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    ${win(60, '#ff9a5e', '#ffd27a')}${win(330, '#5ee0d2', '#a8fff2')}
-    ${win(600, '#ff8aa8', '#ffd0e0')}${win(870, '#a87ae0', '#e8d8ff')}${win(1110, '#7ac8ff', '#d8f2ff')}
-    <circle cx="640" cy="86" r="58" fill="none" stroke="#ffd27a" stroke-opacity=".6" stroke-width="10"/>
-    <circle cx="640" cy="86" r="34" fill="#fff3d6" opacity=".45"/>
-    ${Array.from({ length: 42 }, (_, i) => `<circle cx="${(i * 173) % 1280}" cy="${(i * 97) % 520}" r="${2 + (i % 3)}" fill="#fff3d6" opacity="${.35 + (i % 4) * .15}"/>`).join('')}
+    <circle cx="640" cy="104" r="74" fill="#ff9a3c" opacity=".18"/>
+    <circle cx="640" cy="104" r="46" fill="#ffd9a0" opacity=".8"/>
+    <circle cx="622" cy="92" r="40" fill="#2a1650" opacity=".55"/>
+    ${arch(40, '#7a4ae0')}${arch(300, '#1d8ca8')}${arch(580, '#c24a6b')}${arch(860, '#e08a2e')}${arch(1120, '#3a7ab8')}
+    <path d="M0 560 L1280 560 L1280 720 L0 720Z" fill="#0d0720"/>
+    <path d="M0 560 L1280 560" stroke="#e8b34b" stroke-opacity=".35" stroke-width="3"/>
+    ${candles}${ash}
   </svg>`;
 }

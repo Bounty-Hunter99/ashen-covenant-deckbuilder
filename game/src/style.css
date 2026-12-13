@@ -277,3 +277,64 @@ button { font-family: inherit; cursor: pointer; }
 .hud .title { font-size: 28px; }
 .combat-row { inset: 44px 0 252px 0; }
 .turn-label { top: 8px; }
+
+/* ---------- v6: dark dense systems look (top-entry pattern) ---------- */
+.stage.nave, .stage.cloister, .stage.spire {
+  background: radial-gradient(ellipse at 50% -12%, #4a2b6b 0%, #241040 42%, #120826 78%, #0a0518 100%);
+}
+.stage::after { background: radial-gradient(ellipse at 50% 112%, rgba(255,140,60,.28), transparent 60%); }
+.hud { background: linear-gradient(#2c1a4d, #170d30); font-size: 16px; padding: 7px 14px; }
+.hud .title { font-size: 24px; }
+.combat-row { inset: 118px 0 286px 0; }
+.hero-side { width: 270px; }
+.enemy-side { padding-right: 216px; }
+.fighter .name { font-size: 22px; }
+.intent { font-size: 24px; padding: 4px 18px; }
+.lethal { background: #c22e2e; color: #fff; border-radius: 6px; padding: 0 7px; font-size: 17px; letter-spacing: 1px; }
+.hpbar { width: 210px; height: 24px; }
+.turn-label { top: 8px; font-size: 19px; }
+.mech-banner {
+  position: absolute; left: 50%; top: 40px; transform: translateX(-50%); z-index: 4;
+  background: rgba(20,10,40,.88); border: 1.5px solid #e8b34b; color: #ffe9c8;
+  border-radius: 10px; padding: 6px 18px; font-size: 17.5px; white-space: nowrap;
+  box-shadow: 0 0 18px rgba(232,179,75,.35);
+}
+.mech-banner b { color: #ffd23c; }
+.plan-banner {
+  position: absolute; left: 50%; top: 84px; transform: translateX(-50%); z-index: 4;
+  background: rgba(10,30,34,.88); border: 1.5px solid #5ee0d2; color: #d8fff6;
+  border-radius: 10px; padding: 5px 16px; font-size: 17px; white-space: nowrap;
+}
+.plan-banner b { color: #8affec; }
+.combat-log { top: 128px; width: 262px; font-size: 14.5px; }
+.minimap { top: 128px; width: 200px; }
+.floor { bottom: 196px; }
+.hand-zone { height: 252px; bottom: 24px; }
+.hand .card { width: 162px; height: 222px; margin: 0 -7px; }
+.hand .card:nth-child(1) { transform: rotate(-7deg) translateY(14px); }
+.hand .card:nth-child(2) { transform: rotate(-4deg) translateY(5px); }
+.hand .card:nth-child(3) { transform: rotate(-1.5deg); }
+.hand .card:nth-child(4) { transform: rotate(1.5deg); }
+.hand .card:nth-child(5) { transform: rotate(4deg) translateY(5px); }
+.hand .card:nth-child(6) { transform: rotate(7deg) translateY(14px); }
+.hand .card:hover, .hand .card.selected { transform: translateY(-36px) scale(1.08) rotate(0deg); z-index: 8; }
+.card .cname { font-size: 18px; }
+.card-art { height: 78px; }
+.card .ctext { font-size: 15.5px; }
+.energy-orb { width: 108px; height: 108px; left: 118px; bottom: 40px; }
+.energy-orb b { font-size: 40px; }
+.end-turn { right: 118px; bottom: 52px; font-size: 20px; }
+.pile { bottom: 14px; }
+.depth-strip {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; text-align: center;
+  font-size: 14.5px; letter-spacing: .4px; color: #cbb8e8; padding: 4px 0 5px;
+  background: rgba(8,4,18,.92); border-top: 1px solid #e8b34b44;
+}
+.dmg-float { font-size: 62px; top: 6%; }
+
+/* v6 fix: log/minimap clear of fighters */
+.combat-log { top: 124px; width: 240px; font-size: 13.5px; padding: 7px 10px; }
+.combat-row { inset: 150px 0 282px 0; }
+.minimap { top: 124px; }
+.hero-side { width: 290px; margin-left: 96px; }
+.combat-log { width: 232px; }

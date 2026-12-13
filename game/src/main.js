@@ -259,6 +259,15 @@ function hudHtml() {
     <button data-action="mute">${isMuted() ? '🔇' : '🔊'}</button>
   </div>`;
 }
+
+function planText(c) {
+  const incoming = c.enemies.filter((e) => e.hp > 0).reduce((sum, e) => {
+    const it = intentOf(e);
+    return sum + (it.kind.includes('attack') ? ((it.dmg || 0) + (e.strength || 0)) * (it.hits || 1) : 0);
+  }, 0);
+  const take = Math.max(0, incoming - c.block);
+  return `PLAN: Block <b>${c.block}</b> vs incoming <b>${incoming}</b> → you take <b>${take}</b>${take === 0 ? ' — fully covered' : ''} · Energy ${c.energy}/${c.maxEnergy} · Hand ${c.hand.length}`;
+}
 function combatHtml() {
   const c = combat;
   const enemies = c.enemies.map((e) => {
@@ -267,9 +276,9 @@ function combatHtml() {
     const myFloats = floats.filter((f) => f.target === e.uid)
       .map((f) => `<div class="dmg-float ${f.cls}" ${f.still ? 'style="animation:none;opacity:1"' : ''}>${f.text}</div>`).join('');
     return `<div class="fighter ${e.hp <= 0 ? 'dead' : ''} ${selectedCard >= 0 && e.hp > 0 ? 'targetable' : ''}" data-action="enemy" data-uid="${e.uid}">
-      ${e.hp > 0 ? `<div class="intent${intentCls}" title="Intent">${intentText(e)}</div>` : '<div class="intent">💀</div>'}
+      ${e.hp > 0 ? `<div class="intent${intentCls}" title="Intent">${intentText(e)}${e.hp <= 24 ? ' <span class="lethal">LETHAL</span>' : ''}</div>` : '<div class="intent">💀</div>'}
       <div class="name">${e.tier === 'boss' ? '<span class="tier-badge boss">👑 BOSS</span> ' : e.tier === 'elite' ? '<span class="tier-badge elite">★ ELITE</span> ' : ''}${esc(e.name)}</div>
-      ${enemyArt(e.art, e.tier === 'boss' ? 338 : e.tier === 'elite' ? 318 : 258, e.tier)}
+      ${enemyArt(e.art, e.tier === 'boss' ? 240 : e.tier === 'elite' ? 212 : 178, e.tier)}
       ${myFloats}
       <div>${e.block > 0 ? `<span class="block-badge">${e.block}</span>` : ''}<span class="hpbar" style="display:inline-block;vertical-align:middle">
         <div class="fill" style="width:${Math.max(0, e.hp / e.maxHp * 100)}%"></div><span>${Math.max(0, e.hp)}/${e.maxHp}</span></span></div>
@@ -288,13 +297,15 @@ function combatHtml() {
   ].join('');
   return `<div class="stage ${ACTS[run.act].theme}">${backdropHtml()}
     <div class="floor"></div>
-    <div class="turn-label">— TURN ${c.turn} —${c.combo >= 2 ? ` <span class="combo-badge">🔥 COMBO ×${c.combo}</span>` : ''}</div>
+    <div class="turn-label">ACT ${['I','II','III'][run.act]} · FLOOR ${stats.floors + 5} · TURN ${c.turn}${c.combo >= 2 ? ` <span class="combo-badge">🔥 COMBO ×${c.combo}</span>` : ''}</div>
+    <div class="mech-banner">COVENANT COMBO ×${Math.max(c.combo,1)} — every 3rd card: <b>+1 Energy</b>, Attacks <b>+${c.combo * 2} dmg</b> · Forecast: ${esc(c.enemies.find((e) => e.hp > 0)?.name || '—')} strikes next</div>
+    <div class="plan-banner">${planText(c)}</div>
     <div class="combat-log">${c.log.slice(-5).map((l) => `<div>${esc(l)}</div>`).join('') || '<div>Read their intents. Spend your energy well.</div>'}</div>
     <div class="minimap"><h4>${esc(ACTS[run.act].name.split('—')[1].trim().toUpperCase())} MAP</h4>${mapSvg(run.map)}</div>
     <div class="combat-row">
       <div class="hero-side"><div class="fighter">
         <div class="name"><span class="tier-badge you">YOU</span> Lantern Knight</div>
-        ${heroArt(282)}${heroFloats}
+        ${heroArt(196)}${heroFloats}
         <div>${c.block > 0 ? `<span class="block-badge">${c.block}</span>` : ''}<span class="hpbar" style="display:inline-block;vertical-align:middle">
           <div class="fill hero" style="width:${Math.max(0, run.hp / run.maxHp * 100)}%"></div><span>${run.hp}/${run.maxHp}</span></span></div>
         <div class="status-row">${heroStatus}</div>
@@ -308,6 +319,7 @@ function combatHtml() {
       <button class="end-turn" data-action="end-turn">End Turn ⏎</button>
       <div class="pile discard">Discard<b>${c.discardPile.length}</b>🂡</div>
     </div>
+    <div class="depth-strip">60 cards (upgradable) · 18 foes + 3 elites + 3 bosses · 15 relics · 3 acts branching maps · shops · rest · events · Ascension · Daily · seed ${esc(run.seedText)}</div>
   </div>`;
 }
 function screenHtml() {
@@ -588,14 +600,14 @@ function stageShot(name) {
   combat.turn = 4;
   combat.hand = [
     cardInstance('executioner', true), cardInstance('immolate'),
-    cardInstance('brace'), cardInstance('serpent'), cardInstance('adrenaline'),
+    cardInstance('brace'), cardInstance('serpent'), cardInstance('adrenaline'), cardInstance('twinfangs', true),
   ];
   combat.drawPile = run.deck.slice(0, 7);
   combat.discardPile = run.deck.slice(7, 13);
   combat.energy = 3; combat.maxEnergy = 4;
   combat.block = 12; combat.strength = 2; combat.dexterity = 1; combat.thorns = 3;
   combat.combo = 3; combat.bestCombo = 3;
-  combat.log = ['Combo ×3 — +1 Energy!', 'Silt Matriarch intends ⚔ 22', 'Your move — read the intents'];
+  combat.log = ['Executioner\'s Toll+ hits Matriarch for 24', 'Poison ticks: Matriarch -6', 'Combo ×3 — +1 Energy!', 'Silt Matriarch intends ⚔ 22', 'Your move — read the intents'];
   floats = [
     { target: enemies[0].uid, text: '-24', cls: '', still: true },
     { target: 'hero', text: 'Blocked!', cls: 'hurt small', still: true },
