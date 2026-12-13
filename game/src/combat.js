@@ -15,6 +15,7 @@ export function startCombat(run, enemies, rng) {
     strength: fx.startStrength || 0, dexterity: fx.startDex || 0,
     thorns: fx.thorns || 0, regen: fx.regen || 0,
     vuln: 0, weak: 0, turn: 1, log: [], over: false, won: false,
+    combo: 0, bestCombo: 0, // Covenant Combo: every 3rd card in a turn refunds 1 Energy
     firstTurnDraw: 5 + (fx.drawBonus || 0),
     startEnergyBonus: fx.startEnergy || 0,
   };
@@ -89,6 +90,9 @@ export function playCard(run, c, handIdx, targetUid, rng) {
   if (fx.purge) { c.vuln = 0; c.weak = 0; }
   if (fx.draw) drawCards(c, rng, fx.draw);
   (fx.exhaustSelf || def.type === 'Power' ? c.exhaustPile : c.discardPile).push(inst);
+  c.combo = (c.combo || 0) + 1;
+  c.bestCombo = Math.max(c.bestCombo || 0, c.combo);
+  if (c.combo % 3 === 0) { c.energy += 1; events.push({ kind: 'combo', combo: c.combo }); }
   c.log.push(`Played ${def.name}`);
   if (!alive(c).length) { c.over = true; c.won = true; }
   if (run.hp <= 0) { c.over = true; c.won = false; }
@@ -140,6 +144,7 @@ export function endTurn(run, c, rng) {
   if (!alive(c).length) { c.over = true; c.won = true; return events; }
   // new player turn
   c.turn++;
+  c.combo = 0;
   c.block = 0;
   if (c.regen > 0) run.hp = Math.min(run.maxHp, run.hp + c.regen);
   for (const e of c.enemies) { e.vuln = Math.max(0, e.vuln - 1); e.weak = Math.max(0, e.weak - 1); }

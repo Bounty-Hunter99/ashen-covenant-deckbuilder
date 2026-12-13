@@ -109,5 +109,22 @@ check('crownshard energy', relicFx(['crownshard']).energyPerTurn === 1);
   }
   check(`greedy bot wins most fights (${wins}/30)`, wins >= 24);
 }
+// Covenant Combo: every 3rd card in a turn refunds 1 Energy, resets next turn
+{
+  const rng = makeRng(7);
+  const run = freshRun([]);
+  const foe = spawnEnemy('colossus', 1, rng);
+  const c = startCombat(run, [foe], rng);
+  c.energy = 9; c.maxEnergy = 9;
+  c.hand = [cardInstance('brace'), cardInstance('brace'), cardInstance('brace')];
+  playCard(run, c, 0, foe.uid, rng);
+  playCard(run, c, 0, foe.uid, rng);
+  const before = c.energy;
+  const res = playCard(run, c, 0, foe.uid, rng);
+  check('combo x3 refunds 1 energy', res.ok && c.combo === 3 && c.energy === before);
+  check('combo event fired', res.events.some((e) => e.kind === 'combo'));
+  endTurn(run, c, rng);
+  check('combo resets next turn', c.combo === 0 && c.bestCombo === 3);
+}
 console.log(`tests: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

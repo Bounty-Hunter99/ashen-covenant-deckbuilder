@@ -268,8 +268,8 @@ function combatHtml() {
       .map((f) => `<div class="dmg-float ${f.cls}" ${f.still ? 'style="animation:none;opacity:1"' : ''}>${f.text}</div>`).join('');
     return `<div class="fighter ${e.hp <= 0 ? 'dead' : ''} ${selectedCard >= 0 && e.hp > 0 ? 'targetable' : ''}" data-action="enemy" data-uid="${e.uid}">
       ${e.hp > 0 ? `<div class="intent${intentCls}" title="Intent">${intentText(e)}</div>` : '<div class="intent">💀</div>'}
-      <div class="name">${esc(e.name)}</div>
-      ${enemyArt(e.art, e.tier === 'boss' ? 300 : e.tier === 'elite' ? 275 : 230)}
+      <div class="name">${e.tier === 'boss' ? '<span class="tier-badge boss">👑 BOSS</span> ' : e.tier === 'elite' ? '<span class="tier-badge elite">★ ELITE</span> ' : ''}${esc(e.name)}</div>
+      ${enemyArt(e.art, e.tier === 'boss' ? 335 : e.tier === 'elite' ? 312 : 248, e.tier)}
       ${myFloats}
       <div>${e.block > 0 ? `<span class="block-badge">${e.block}</span>` : ''}<span class="hpbar" style="display:inline-block;vertical-align:middle">
         <div class="fill" style="width:${Math.max(0, e.hp / e.maxHp * 100)}%"></div><span>${Math.max(0, e.hp)}/${e.maxHp}</span></span></div>
@@ -288,13 +288,13 @@ function combatHtml() {
   ].join('');
   return `<div class="stage ${ACTS[run.act].theme}">
     <div class="floor"></div>
-    <div class="turn-label">— TURN ${c.turn} —</div>
+    <div class="turn-label">— TURN ${c.turn} —${c.combo >= 2 ? ` <span class="combo-badge">🔥 COMBO ×${c.combo}</span>` : ''}</div>
     <div class="combat-log">${c.log.slice(-5).map((l) => `<div>${esc(l)}</div>`).join('') || '<div>Read their intents. Spend your energy well.</div>'}</div>
     <div class="minimap"><h4>${esc(ACTS[run.act].name.split('—')[1].trim().toUpperCase())} MAP</h4>${mapSvg(run.map)}</div>
     <div class="combat-row">
       <div class="hero-side"><div class="fighter">
-        <div class="name">Lantern Knight</div>
-        ${heroArt(240)}${heroFloats}
+        <div class="name"><span class="tier-badge you">YOU</span> Lantern Knight</div>
+        ${heroArt(268)}${heroFloats}
         <div>${c.block > 0 ? `<span class="block-badge">${c.block}</span>` : ''}<span class="hpbar" style="display:inline-block;vertical-align:middle">
           <div class="fill hero" style="width:${Math.max(0, run.hp / run.maxHp * 100)}%"></div><span>${run.hp}/${run.maxHp}</span></span></div>
         <div class="status-row">${heroStatus}</div>
@@ -579,10 +579,11 @@ function stageShot(name) {
   combat.discardPile = run.deck.slice(7, 13);
   combat.energy = 3; combat.maxEnergy = 4;
   combat.block = 12; combat.strength = 2; combat.dexterity = 1; combat.thorns = 3;
-  combat.log = ['Played Inflame (+2 Strength)', 'Silt Matriarch intends ⚔ 22', 'Your move — read the intents'];
+  combat.combo = 3; combat.bestCombo = 3;
+  combat.log = ['Combo ×3 — +1 Energy!', 'Silt Matriarch intends ⚔ 22', 'Your move — read the intents'];
   floats = [
     { target: enemies[0].uid, text: '-24', cls: '', still: true },
-    { target: 'hero', text: 'Blocked', cls: 'hurt', still: true },
+    { target: 'hero', text: 'Blocked!', cls: 'hurt small', still: true },
   ];
   screen = 'combat';
   render();

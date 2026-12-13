@@ -196,3 +196,61 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes foil { 0%{background-position:120% 0} 100%{background-position:-120% 0} }
 .asc-badge { background:#7a1d1d; border:2px solid #ffb34b; color:#ffe9d2; border-radius:14px; padding:2px 12px; font-weight:bold; font-size:16px; }
 .fighter svg { filter: drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
+
+/* ---------- v4: brighter, denser, thumbnail-readable ---------- */
+.stage.cloister { background: radial-gradient(ellipse at 50% -8%, #a8fff2 0%, #2ec8b8 30%, #1d8ca8 58%, #144a6b 100%); }
+.stage.nave { background: radial-gradient(ellipse at 50% -8%, #ffe9a8 0%, #ff9a5e 32%, #c24a3e 62%, #5a1d4d 100%); }
+.stage.spire { background: radial-gradient(ellipse at 50% -8%, #e8d8ff 0%, #a87ae0 32%, #6b3fa0 62%, #2c1a5a 100%); }
+.stage::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 150px 330px at 12% 0%, rgba(255,255,255,.5), transparent 70%),
+    radial-gradient(ellipse 150px 330px at 38% 0%, rgba(255,233,168,.55), transparent 70%),
+    radial-gradient(ellipse 150px 330px at 64% 0%, rgba(168,255,242,.5), transparent 70%),
+    radial-gradient(ellipse 150px 330px at 88% 0%, rgba(255,210,255,.45), transparent 70%),
+    repeating-radial-gradient(circle at 50% 118%, transparent 0 90px, rgba(255,210,122,.16) 90px 93px);
+}
+.floor {
+  bottom: 158px; height: 120px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,210,122,.14) 0 2px, transparent 2px 92px),
+    linear-gradient(transparent, rgba(10,20,40,.62));
+  border-bottom: 4px solid rgba(255,210,122,.6);
+}
+.combat-row { inset: 6px 0 246px 0; }
+.hero-side { width: 322px; }
+.fighter .name {
+  display: inline-block; font-size: 27px; background: rgba(10,8,24,.72);
+  border: 1.5px solid rgba(255,210,122,.65); border-radius: 20px; padding: 2px 16px;
+}
+.tier-badge { font-size: 15px; font-weight: bold; letter-spacing: 1px; border-radius: 12px; padding: 2px 9px; vertical-align: 3px; }
+.tier-badge.you { background: #1d8c5a; color: #eafff2; border: 1.5px solid #8affc0; }
+.tier-badge.elite { background: #8a5a14; color: #fff3d6; border: 1.5px solid #ffd23c; }
+.tier-badge.boss { background: #7a1d1d; color: #ffe9d2; border: 1.5px solid #ffb34b; }
+.intent { font-size: 29px; padding: 6px 24px; border-width: 3px; }
+.hpbar { width: 248px; height: 28px; }
+.hpbar span { font-size: 16px; line-height: 24px; }
+.status-row { font-size: 16.5px; }
+.dmg-float { font-size: 68px; }
+.dmg-float.small { font-size: 34px; top: 8%; }
+.combo-badge {
+  background: linear-gradient(#ff9a3c, #c24a1d); color: #fff8e6; border: 2px solid #ffd23c;
+  border-radius: 16px; padding: 2px 14px; font-size: 19px; letter-spacing: 1px;
+  box-shadow: 0 0 16px rgba(255,154,60,.8);
+}
+.turn-label { font-size: 22px; font-weight: bold; }
+.hand-zone { height: 262px; }
+.card { width: 178px; height: 238px; border-width: 3.5px; }
+.card .cname { font-size: 20px; }
+.card-art { height: 88px; }
+.card-art span { font-size: 62px; }
+.card .ctext { font-size: 17.5px; }
+.energy-orb { width: 122px; height: 122px; bottom: 48px; }
+.energy-orb b { font-size: 46px; }
+.minimap { width: 208px; background: rgba(12,10,28,.85); }
+.combat-log { font-size: 15.5px; background: rgba(10,8,24,.78); }
+.hud .title { font-size: 26px; }
+.enemy-side { padding-right: 222px; }
+.fighter .name { font-size: 24px; }
+.dmg-float { top: 30%; }
+.dmg-float.small { top: 16%; }
